@@ -5,6 +5,8 @@
 [![GenVM checks](https://github.com/ehsanisildur-ux/clause-atlas/actions/workflows/checks.yml/badge.svg)](https://github.com/ehsanisildur-ux/clause-atlas/actions/workflows/checks.yml)
 [Contract source](contracts/clause_atlas.py) · [Direct tests](tests/direct) · [Submission](SUBMISSION.md)
 
+[StudioNet contract](https://explorer-studio.genlayer.com/address/0x61BC37bEb9DFe8bc70C3C97E1b4F06079495e560) · [Proof journal](proofs/studionet.json) · [Hosted deployment](https://github.com/ehsanisildur-ux/clause-atlas/actions/runs/47357986240)
+
 Repeated words can produce many equally short diffs. ClauseAtlas compares the abstracts of an RFC and its declared replacement. It gives reviewers and downstream contracts a deterministic answer about which old and new token positions match in every, some, or no minimum insertion/deletion alignment.
 
 ```mermaid
@@ -46,6 +48,11 @@ RFC 5322 replaces RFC 2822, both titled *Internet Message Format*. Their abstrac
 | 28 | 32 | `possible` |
 | 0 | 26 | `impossible` |
 
+| Finalized transaction | Agree votes |
+| --- | --- |
+| [Deploy](https://explorer-studio.genlayer.com/tx/0xe7bba275082564932be81a22903a123b315c1528cb2fbd0158e8412751bc3750) | 3 of 5 |
+| [Record RFC 2822 → RFC 5322](https://explorer-studio.genlayer.com/tx/0xbfb2065eda3345ff2d6ef7f0a0149b8f10febc82a5b3977afd17dd7227fc41df) | 3 of 5 |
+
 ## Reproduce
 
 ```sh
@@ -56,3 +63,5 @@ python -m pytest tests/direct -q
 npm ci
 npm run preflight
 ```
+
+Run `npm run verify` to check deployed source bytes, both finalized receipts, the independently computed alignment, and all three onchain pair queries. [GenVM lint and eight tests](https://github.com/ehsanisildur-ux/clause-atlas/actions/runs/47357487841)
